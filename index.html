@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>YouTube Modded — Home</title>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A better YouTube">
+
+  <link rel="icon" type="image/png" href="https://file.garden/Z_Zkhskjxktxt43S/abcdefghijklmnopqrztuvexyz/YT-MODDED/yt-modded-ico.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #232323;
+      --fg: #fff;
+      --nav: #1b1b1b;
+      --hover: #3a3a3a;
+      --nav-expanded: 220px;
+      --nav-collapsed: 70px;
+    }
+
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Fugaz One", sans-serif; background:var(--bg); color:var(--fg); text-align:center; display:flex; }
+    a { text-decoration:none; color:inherit; }
+    *:focus { outline:none; }
+
+    /* ===== NAVBAR ===== */
+    .navbar { position:fixed; height:100vh; width: var(--nav-expanded); background:var(--nav); transition: width .3s; overflow:hidden; }
+    .navbar.collapsed { width: var(--nav-collapsed); }
+    .nav-header { display:flex; justify-content:center; padding:15px 0; }
+    .toggle-btn { background:none; border:none; color:white; font-size:1.5rem; cursor:pointer; }
+    .nav-item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:10px; transition:background .2s; white-space:nowrap; }
+    .nav-item:hover { background: var(--hover); }
+    .nav-item span { font-size:1.3rem; min-width:24px; text-align:center; }
+    .navbar.collapsed .nav-text { display:none; }
+    .nav-divider { height:1px; background:#333; margin:10px; }
+
+    /* ===== CONTENT ===== */
+    .content { margin-left: var(--nav-expanded); width: calc(100% - var(--nav-expanded)); padding:20px; transition: margin .3s; text-align:center; }
+    .navbar.collapsed ~ .content { margin-left: var(--nav-collapsed); width: calc(100% - var(--nav-collapsed)); }
+
+    #logo { margin-top:90px; }
+    input { display: inline-block; margin-top:20px; width:350px; border-radius:50px; height:30px; border:none; padding:0 10px; }
+    #text1 { margin-top:30px; font-family: "Fugaz One", sans-serif; }
+    button { display:inline-block; border-radius:100%; font-size:30px; position:relative; top:7px; transition:.3s; background:white; color:black; border:none; cursor:pointer; }
+    button:hover { font-size:40px; top:10px; }
+
+    @media(max-width:800px){
+      .navbar { width: var(--nav-collapsed); }
+      .content { margin-left: var(--nav-collapsed); width: calc(100% - var(--nav-collapsed)); }
+      .nav-text { display:none; }
+      input { width:200px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-header">
+      <button class="toggle-btn" onclick="toggleNav()">☰</button>
+    </div>
+    <a href="index.html" class="nav-item"><span>🏠</span><span class="nav-text">Home</span></a>
+    <a href="messages.html" class="nav-item"><span>💬</span><span class="nav-text">Direct Messages</span></a>
+    <a href="trending.html" class="nav-item"><span>🔥</span><span class="nav-text">Trending</span></a>
+    <a href="better.html" class="nav-item"><span>⭐</span><span class="nav-text">Better For You</span></a>
+    <div class="nav-divider"></div>
+    <a href="me.html" class="nav-item"><span>👤</span><span class="nav-text">Me</span></a>
+    <a href="subscriptions.html" class="nav-item"><span>📺</span><span class="nav-text">Subscriptions</span></a>
+    <div class="nav-divider"></div>
+    <a href="donate.html" class="nav-item"><span>❤️</span><span class="nav-text">Donate</span></a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <img src="https://file.garden/Z_Zkhskjxktxt43S/abcdefghijklmnopqrztuvexyz/YT-MODDED/yt-modded-logos.png" width="300" id="logo">
+    <p id="text1">--A better YouTube-- <br><br>Try searching something to get started!</p>
+    <input type="text" placeholder="Type something...">
+    <button onclick="goToSearch()">🔍</button>
+  </main>
+
+  <script>
+    function toggleNav() {
+      document.getElementById("navbar").classList.toggle("collapsed");
+    }
+
+    function goToSearch() {
+      window.location.href = "search.html";
+    }
+  </script>
+</body>
+</html>
